@@ -32,6 +32,11 @@ Laman statik (HTML + CSS + sedikit JavaScript). Tiada pakej npm. Terbit di GitHu
 Paling tepat: buka melalui alamat web (GitHub Pages selepas terbit). Jika klik dua kali `index.html`, semuanya
 berfungsi kecuali demo hidup tidak menatal sendiri (pelayar menyekat fail tempatan).
 
+## Alamat sekarang
+- Blog (untuk dikongsi): https://kinaastudio.blogspot.com/
+- GitHub Pages (simpan video, gambar & demo): https://sakinahsuzuri-lab.github.io/kinaa-studio/
+- Repo: https://github.com/sakinahsuzuri-lab/kinaa-studio
+
 ## Langkah 1 — Naikkan ke GitHub & hidupkan GitHub Pages (percuma)
 1. Log masuk GitHub → **New repository** → nama: `kinaa-studio` → **Public** → **Create repository**.
    (Jika guna nama lain, tukar alamat dalam `build-blogger.js` (SITE) dan `og:image` dalam `index.html`.)
