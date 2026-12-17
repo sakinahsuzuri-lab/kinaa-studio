@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Konsep Webstore · YoKopi's Signature</title>
+<style>
+:root{--bg:#fbf3e6;--ink:#2e1a10;--mut:#7a5f50;--accent:#c2491d;--dark:#3b1e10;--card:#fff;--line:#eadbc6;--gold:#ffd27a}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:96px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:auto;padding:0 16px}
+.flag{background:var(--dark);color:#fff3df;text-align:center;font-size:12px;font-weight:700;padding:6px 10px}
+header{padding:28px 0 16px}header small{color:var(--accent);font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+h1{font:800 clamp(30px,9vw,54px)/1.05 Georgia,serif;margin:6px 0}h2{font:700 23px Georgia,serif;margin:30px 0 4px}header p,.sub{color:var(--mut)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:980px;margin:auto}
+nav a{flex:none;min-height:42px;display:flex;align-items:center;padding:0 16px;border-radius:99px;border:1.5px solid var(--dark);color:var(--dark);text-decoration:none;font-weight:700}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #3b1e1022}
+.pic{position:relative;aspect-ratio:4/3;background:#f1e2cc;display:grid;place-items:center}.pic img{width:100%;height:100%;object-fit:cover}
+.pic span{position:absolute;left:8px;right:8px;bottom:8px;background:#2e1a10d9;color:#fff;font-size:11px;font-weight:700;border-radius:8px;padding:4px 8px}
+.ph{text-align:center;color:var(--mut);font-weight:700;padding:20px}.ph b{display:block;font-size:44px}
+.body{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}.body h3{font-size:18px}
+fieldset{border:0;padding:0;display:grid;gap:6px}
+.opt{display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px}.opt:has(:checked){border-color:var(--accent);background:#fff4ec}.opt b{margin-left:auto}
+.row{display:flex;gap:10px;align-items:center;margin-top:auto}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:99px}.qty button{width:40px;height:40px;border:0;background:none;font-size:20px}.qty output{min-width:26px;text-align:center;font-weight:800}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:99px;min-height:44px;padding:0 18px;font-weight:800;flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.btn.alt{background:none;color:var(--dark);border:1.5px solid var(--dark)}.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.note{font-size:12.5px;color:var(--mut)}
+.set{padding:16px;gap:8px}.set strong{font-size:22px}
+.lab{background:var(--dark);color:#fff3df;border-radius:24px;padding:18px;margin-top:30px}.lab h2{margin-top:0}.lab .note{color:#e6cdb4}
+.steps{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:14px}.steps i{grid-column:1/-1;height:10px;border-radius:9px;background:var(--gold);transform-origin:left;transition:transform .8s}
+.lab:not(.on) .steps i{transform:scaleX(0)!important}
+.bar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:620px;margin:auto;z-index:6;background:var(--dark);color:#fff;border-radius:18px;padding:10px 10px 10px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px #0005}
+.bar div{flex:1;line-height:1.25}.bar b{font-size:20px;display:block}.bar .btn{flex:none}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(460px,100vw);height:100dvh;max-height:100dvh;margin:0 0 0 auto}dialog::backdrop{background:#0008}
+.cart{padding:16px;display:grid;gap:12px}.top{display:flex;justify-content:space-between;align-items:center}
+.line{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:8px}.line>div{display:flex;justify-content:space-between;gap:10px}
+.link{background:none;border:0;text-decoration:underline;color:var(--mut);min-height:40px}
+.sug{border:1.5px dashed var(--accent);border-radius:16px;padding:12px;display:grid;gap:8px}
+.tot{font-size:20px;font-weight:800;display:flex;justify-content:space-between}
+input,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font:12.5px/1.5 ui-monospace,monospace}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.card:hover{transform:none}}
+</style></head><body>
+<div class="flag" id="flag"></div>
+<header class="wrap"><small id="brand"></small><h1 id="title"></h1><p id="intro"></p></header>
+<nav aria-label="Kategori"><div id="tabs"></div></nav>
+<main class="wrap"><div id="shop"></div>
+<section class="lab" id="lab"><h2>Bagaimana cadangan menaikkan nilai bakul</h2><p class="note">Contoh pengiraan menggunakan harga biasa. Ini bukan data atau hasil jualan sebenar.</p><ol class="steps" id="steps"></ol><button class="btn" id="try" type="button">Masukkan contoh ini ke bakul</button></section>
+<p class="note" style="margin-top:20px" id="missing"></p></main>
+<div class="bar"><div><span id="count"></span><b id="bartot"></b></div><button class="btn" id="open" type="button">Lihat bakul</button></div>
+<dialog id="dlg" aria-label="Bakul pesanan"><div class="cart">
+<div class="top"><h2 style="margin:0">Bakul anda</h2><button class="link" id="close" type="button">✕ Tutup</button></div>
+<div id="lines"></div><div id="sug"></div>
+<div class="tot"><span>Jumlah</span><span id="total"></span></div><p class="note" id="extra"></p>
+<input id="nama" placeholder="Nama (pilihan)" autocomplete="name" aria-label="Nama">
+<textarea id="nota" rows="2" placeholder="Masa / lokasi ambil atau nota (pilihan)" aria-label="Nota"></textarea>
+<details><summary>Semak mesej pesanan</summary><pre id="msg"></pre></details>
+<a class="btn" id="wa" target="_blank" rel="noopener">Hantar pesanan melalui WhatsApp</a>
+<p class="note">Tiada bayaran dibuat di sini. Penjual mengesahkan stok, masa dan bayaran melalui WhatsApp.</p>
+</div></dialog>
+<script>
+/* ===== TEMPLATE SETTINGS: change only this block for another business (bakery, catering, sambal, boutique) ===== */
+const CONFIG={
+ flag:'DEMO KONSEP · pesanan di sini tidak diproses sebagai pesanan sebenar',
+ brand:"YoKopi's Signature", title:'Pilih minuman kegemaran anda', intro:'Pilih variasi, tetapkan kuantiti dan hantar pesanan terus ke WhatsApp.',
+ whatsapp:'60189169552',   /* example number: replace with the seller's own */
+ currency:'RM',
+ categories:[{id:'kopi',name:'Latte'},{id:'coklat',name:'Coklat'},{id:'yogurt',name:'Yogurt'}],
+ /* options are listed from basic to premium: the next one is offered as an upgrade */
+ products:[
+  {id:'latte',cat:'kopi',name:'Latte',img:'kopi.webp',imgNote:'Gambar ilustrasi · saiz belum disahkan',options:[{id:'plain',name:'Tanpa sirap',price:8},{id:'syrup',name:'Dengan sirap',price:9},{id:'bc',name:'Sirap + buttercream',price:11}],note:'Pilihan perisa sirap belum disediakan.'},
+  {id:'coklat',cat:'coklat',name:'Coklat 16oz',icon:'🍫',imgNote:'Gambar produk belum disediakan',options:[{id:'std',name:'16oz',price:6}]},
+  {id:'yogurt',cat:'yogurt',name:'Yogurt 16oz',img:'yogurt.webp',imgNote:'Ilustrasi sahaja: gambar menunjukkan cawan 5oz',options:[{id:'std',name:'16oz',price:6}],note:'Senarai perisa 16oz belum disahkan. Tanya melalui WhatsApp.'}],
+ /* sets are priced at the normal total of their items: no discount */
+ bundles:[
+  {name:'Set Berdua',why:'Satu latte, satu coklat untuk dikongsi masa rehat.',items:[['latte','bc',1],['coklat','std',1]]},
+  {name:'Set Tanpa Kopi',why:'Untuk yang tak minum kopi.',items:[['coklat','std',1],['yogurt','std',1]]},
+  {name:'Set Kongsi 4',why:'Untuk pejabat atau keluarga.',items:[['latte','bc',2],['coklat','std',1],['yogurt','std',1]]}],
+ /* what to suggest when a category is in the cart */
+ crossSell:{kopi:['coklat','yogurt'],coklat:['yogurt','latte'],yogurt:['coklat','latte']},
+ example:[{label:'Pelanggan pilih latte tanpa sirap',add:['latte','plain']},{label:'Naik taraf: sirap + buttercream',add:['latte','bc'],swap:true},{label:'Tambah coklat untuk kawan',add:['coklat','std']}],
+ missing:'Belum tersedia: gambar sebenar coklat, gambar yogurt 16oz, senarai perisa yogurt dan sirap, saiz latte, nombor pesanan penjual.'
+};
+/* ===== ENGINE (shared by every store) ===== */
+const $=s=>document.querySelector(s), C=CONFIG, P=id=>C.products.find(p=>p.id===id), O=(p,o)=>P(p).options.find(x=>x.id===o);
+const rm=n=>C.currency+n, cart=new Map();
+function el(t,a={},...k){const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n.startsWith('on'))e[n]=v;else e.setAttribute(n,v)}e.append(...k);return e}
+const label=(p,o)=>P(p).options.length>1?`${P(p).name} (${O(p,o).name})`:P(p).name;
+/* r = RM in this line that came from a suggestion, set or upgrade; q0 = price of one item's share of it */
+function add(p,o,q=1,extra=0){const k=p+'|'+o,l=cart.get(k)||{p,o,q:0,r:0};const n=Math.min(99,l.q+q);l.r+=(n-l.q)*extra;l.q=n;cart.set(k,l);draw()}
+function qty(get,set){const out=el('output',{},String(get()));const b=(t,d,n)=>el('button',{type:'button','aria-label':n,onclick:()=>{set(Math.max(1,Math.min(99,get()+d)));out.textContent=get()}},t);return el('div',{class:'qty'},b('−',-1,'Kurang'),out,b('+',1,'Tambah'))}
+function card(p){let q=1,o=p.options[0].id;
+ const pic=el('div',{class:'pic'},p.img?el('img',{src:p.img,alt:p.name,loading:'lazy'}):el('div',{class:'ph'},el('b',{},p.icon||'📦'),'Tiada gambar'),el('span',{},p.imgNote));
+ const up=el('button',{type:'button',class:'btn alt',hidden:''});
+ const fs=el('fieldset',{},...p.options.map((x,i)=>el('label',{class:'opt'},el('input',{type:'radio',name:p.id,value:x.id,...(i?{}:{checked:''}),onchange:()=>{o=x.id;hint()}}),x.name,el('b',{},rm(x.price)))));
+ function hint(){const i=p.options.findIndex(x=>x.id===o),n=p.options[i+1];up.hidden=!n;if(n){up.textContent=`✨ Naik ke ${n.name} +${rm(n.price-p.options[i].price)}`;up.onclick=()=>{fs.querySelector(`[value=${n.id}]`).checked=true;o=n.id;up.dataset.from=up.dataset.from||p.options[i].price;hint()}}}
+ const buy=el('button',{type:'button',class:'btn',onclick:()=>{const extra=up.dataset.from?Math.max(0,O(p.id,o).price-up.dataset.from):0;delete up.dataset.from;add(p.id,o,q,extra);buy.textContent='✓ Dalam bakul';setTimeout(()=>buy.textContent='Tambah ke bakul',1200)}},'Tambah ke bakul');
+ hint();
+ return el('article',{class:'card'},pic,el('div',{class:'body'},el('h3',{},p.name),fs,up,...(p.note?[el('p',{class:'note'},p.note)]:[]),el('div',{class:'row'},qty(()=>q,v=>q=v),buy)))}
+function build(){$('#flag').textContent=C.flag;for(const k of['brand','title','intro','missing'])$('#'+k).textContent=C[k];
+ for(const c of C.categories){$('#tabs').append(el('a',{href:'#c-'+c.id},c.name));$('#shop').append(el('section',{id:'c-'+c.id},el('h2',{},c.name),el('div',{class:'grid'},...C.products.filter(p=>p.cat===c.id).map(card))))}
+ $('#tabs').append(el('a',{href:'#c-set'},'Set'),el('a',{href:'#lab'},'Contoh'));
+ $('#shop').append(el('section',{id:'c-set'},el('h2',{},'Set cadangan'),el('p',{class:'sub'},'Harga set ialah jumlah harga biasa. Tiada diskaun.'),el('div',{class:'grid'},...C.bundles.map(b=>el('article',{class:'card set'},el('h3',{},b.name),el('p',{class:'note'},b.why),el('ul',{},...b.items.map(([p,o,q])=>el('li',{},`${q} × ${label(p,o)}`))),el('strong',{},rm(b.items.reduce((s,[p,o,q])=>s+O(p,o).price*q,0))),el('button',{type:'button',class:'btn',onclick:()=>{b.items.forEach(([p,o,q])=>add(p,o,q,O(p,o).price));$('#dlg').showModal()}},'Tambah set'))))));
+ let lines=[],sum=[];for(const s of C.example){const[p,o]=s.add;if(s.swap)lines=lines.filter(l=>l[0]!==p);lines.push(s.add);sum.push([s.label,lines.reduce((t,[a,b])=>t+O(a,b).price,0)])}
+ const max=sum.at(-1)[1];sum.forEach(([t,v],i)=>$('#steps').append(el('li',{},el('span',{},`${i+1}. ${t}`),el('b',{},rm(v)+(i?` (+${rm(v-sum[i-1][1])})`:'')),el('i',{style:`transform:scaleX(${v/max})`}))));
+ $('#try').onclick=()=>{cart.clear();lines.forEach(([p,o],i)=>cart.set(p+'|'+o,{p,o,q:1,r:i?O(p,o).price:O(p,o).price-sum[0][1]}));draw();$('#dlg').showModal()};
+ new IntersectionObserver((e,ob)=>{if(e[0].isIntersecting){$('#lab').classList.add('on');ob.disconnect()}},{threshold:.3}).observe($('#lab'))}
+function message(total){const L=[`[DEMO KONSEP] Pesanan ${C.brand}`,''];for(const l of cart.values())L.push(`${l.q} x ${label(l.p,l.o)} @ ${rm(O(l.p,l.o).price)} = ${rm(l.q*O(l.p,l.o).price)}`);L.push('',`Jumlah: ${rm(total)}`);if($('#nama').value.trim())L.push('Nama: '+$('#nama').value.trim());if($('#nota').value.trim())L.push('Nota: '+$('#nota').value.trim());return L.join('\n')}
+function draw(){let total=0,n=0;const box=$('#lines');box.textContent='';
+ for(const[k,l]of cart){const price=O(l.p,l.o).price;total+=l.q*price;n+=l.q;
+  const step=d=>{const each=l.r/l.q;l.q=Math.min(99,l.q+d);l.r=Math.round(Math.min(l.r,each*l.q));if(l.q<1)cart.delete(k);draw()};
+  box.append(el('div',{class:'line'},el('div',{},el('b',{},label(l.p,l.o)),el('b',{},rm(l.q*price))),el('div',{},el('div',{class:'qty'},el('button',{type:'button','aria-label':'Kurang',onclick:()=>step(-1)},'−'),el('output',{},String(l.q)),el('button',{type:'button','aria-label':'Tambah',onclick:()=>step(1)},'+')),el('button',{type:'button',class:'link',onclick:()=>{cart.delete(k);draw()}},'Buang'))))}
+ if(!n){box.append(el('p',{class:'note'},'Bakul masih kosong.'))}
+ const sug=$('#sug');sug.textContent='';
+ const have=new Set([...cart.values()].map(l=>l.p)),want=[...cart.values()].flatMap(l=>C.crossSell[P(l.p).cat]||[]).find(id=>!have.has(id));
+ if(want){const p=P(want),x=p.options[0];sug.append(el('div',{class:'sug'},el('b',{},'Cadangan untuk anda:'),el('span',{},`${label(want,x.id)} · ${rm(x.price)}`),el('button',{type:'button',class:'btn alt',onclick:()=>add(want,x.id,1,x.price)},'Tambah')))
+  }
+ const added=[...cart.values()].reduce((s,l)=>s+l.r,0);
+ $('#total').textContent=$('#bartot').textContent=rm(total);$('#count').textContent=n+' item';
+ $('#extra').textContent=added?`Termasuk ${rm(added)} daripada cadangan, set atau naik taraf.`:'';
+ const m=message(total);$('#msg').textContent=m;const wa=$('#wa');
+ if(n){wa.href=`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(m)}`;wa.setAttribute('aria-disabled','false')}else{wa.removeAttribute('href');wa.setAttribute('aria-disabled','true')}}
+$('#open').onclick=()=>$('#dlg').showModal();$('#close').onclick=()=>$('#dlg').close();
+$('#nama').oninput=$('#nota').oninput=draw;
+build();draw();
+</script></body></html>

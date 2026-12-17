@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demo hidup</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0B0B0B; }
+  iframe { display: block; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<!--
+  Pembungkus demo hidup untuk Kinaa Studio.
+  Halaman utama (di GitHub Pages atau Blogger) memaparkan fail ini dalam iframe kecil.
+  Fail ini memuat demo sebenar (?p=katering/) dan menatalnya sendiri bila halaman utama
+  menghantar mesej "kinaa-demo:play", dan berhenti bila "kinaa-demo:pause".
+  Ia berfungsi walaupun halaman utama berada di domain lain (contohnya blogspot.com).
+-->
+<iframe id="d" title="Demo landing page" tabindex="-1"></iframe>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var page = (q.get('p') || 'katering/').replace(/[^a-z0-9\-\/]/gi, ''); // hanya folder demo dalam repo ini
+  var fr = document.getElementById('d');
+  fr.src = page;
+  var play = false, y = 0, dir = 1, pause = 1200, last = 0;
+  addEventListener('message', function (e) {
+    if (e.data === 'kinaa-demo:play') play = true;
+    else if (e.data === 'kinaa-demo:pause') play = false;
+  });
+  // setInterval (bukan requestAnimationFrame): pelayar memperlahankan rAF dalam iframe bersarang
+  function step() {
+    var t = performance.now();
+    var dt = last ? Math.min(t - last, 60) : 16; last = t;
+    if (!play) return;
+    var w; try { w = fr.contentWindow; var max = w.document.documentElement.scrollHeight - w.innerHeight; } catch (err) { return; }
+    if (pause > 0) { pause -= dt; return; }
+    y += dir > 0 ? dt * 0.14 : -dt * 1.2;
+    if (y >= max) { y = max; dir = -1; pause = 1800; }
+    else if (y <= 0) { y = 0; dir = 1; pause = 1800; }
+    w.scrollTo({ top: y, behavior: 'instant' });
+  }
+  setInterval(step, 30);
+})();
+</script>
+</body>
+</html>

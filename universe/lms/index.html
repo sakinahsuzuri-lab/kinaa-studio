@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinaa LMS prototype</title>
+<meta name="claude:search" content="A phone-first tuition centre LMS prototype with fictional data. Switch between two demo centres, three roles (admin, tutor, parent) and three packages (Basic, Starter, Premium) to see the weekly timetable, tutor reassignment, attendance, lesson records, handover notes, parent progress reports and next-topic suggestions. Also called a learning management system demo or tuition centre portal mock-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f9,#0e1016);--card:light-dark(#fff,#181b24);--ink:light-dark(#141821,#eef0f6);--mut:light-dark(#5a6070,#a5abba);--line:light-dark(#e2e5ee,#2a2f3c);--ok:light-dark(#0f7a4a,#4fd69a);--okbg:light-dark(#e3f6ec,#12301f);--sim:light-dark(#8a5a00,#ffc65c);--simbg:light-dark(#fff2d6,#33270c);--bad:light-dark(#b3261e,#ff8a80);--brand:#2d3340;--brand2:#454d60;--acc:#4f7cff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-c=demo][data-b=on]{--brand:#173a7a;--brand2:#2456b0;--acc:#ff7a59}
+body[data-c=kss][data-b=on]{--brand:#4b1f78;--brand2:#7a3fb5;--acc:#ffc83d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:14px 16px 18px}
+.wrap{max-width:1040px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:14px;background:var(--acc);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:22px;flex:none}
+.top h1{font-size:20px;line-height:1.15;margin:0}
+.top small{opacity:.8;font-size:13px}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.sw label{font-size:12px;opacity:.85;display:block}
+.sw select{width:100%;min-height:44px;border-radius:12px;border:0;padding:0 10px;background:rgba(255,255,255,.16);color:#fff;font-weight:600}
+.sw option{color:#141821}
+.demo{background:var(--simbg);color:var(--sim);font-size:13px;padding:8px 16px;text-align:center}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto}
+nav .wrap{display:flex;gap:4px;padding:6px 10px}
+nav button{flex:none;border:0;background:none;min-height:44px;padding:0 14px;border-radius:12px;font-weight:600;color:var(--mut)}
+nav button.on{background:var(--brand);color:#fff}
+nav button .lk{font-size:11px;margin-left:4px;opacity:.8}
+main{padding:16px 12px 40px}
+h2{font-size:26px;line-height:1.1;margin:4px 0 4px}
+h3{font-size:17px;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.kpi b{display:block;font-size:30px;line-height:1.1;color:var(--brand2)}
+body[data-b=off] .kpi b{color:var(--ink)}
+.kpi span{font-size:13px;color:var(--mut)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;vertical-align:middle}
+.w{background:var(--okbg);color:var(--ok)}.s{background:var(--simbg);color:var(--sim)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sp{flex:1}
+.mut{color:var(--mut);font-size:14px}
+.btn{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-weight:600}
+.btn.p{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn.sm{min-height:36px;padding:0 10px;font-size:14px}
+select.f,input.f,textarea.f{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:8px 10px}
+textarea.f{min-height:72px;resize:vertical}
+.day{margin:14px 0 6px;font-weight:800;font-size:15px;color:var(--mut)}
+.cls{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:start}
+.time{font-weight:800;font-size:15px;color:var(--brand2)}
+body[data-b=off] .time{color:var(--ink)}
+.pill{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--mut)}
+.att{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.att button{min-width:96px;min-height:40px;border-radius:10px;border:0;font-weight:700}
+.P{background:var(--okbg);color:var(--ok)}.L{background:var(--simbg);color:var(--sim)}.A{background:light-dark(#fde4e2,#3a1513);color:var(--bad)}.N{background:var(--bg);color:var(--mut)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+body[data-b=off] .bar i{background:var(--brand2)}
+.lock{border:2px dashed var(--line);border-radius:18px;padding:20px;text-align:center}
+.lock b{font-size:18px}
+.note{border-left:4px solid var(--acc);padding:6px 10px;background:var(--bg);border-radius:0 10px 10px 0;margin:6px 0;font-size:14px}
+.rec{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:16px;padding:12px}
+.rec small{opacity:.85}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th:not(:first-child),td:not(:first-child){text-align:center}
+.yes{color:var(--ok);font-weight:800}.no{color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 16px 30px}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body data-c="demo" data-b="on">
+<header><div class="wrap">
+<div class="top"><div class="logo" id="logo">D</div><div><h1 id="cname">Demo Tuition Centre</h1><small id="csub">Tuition centre portal</small></div></div>
+<div class="sw">
+<div><label for="sc">Centre</label><select id="sc"><option value="demo">Demo Centre</option><option value="kss">Kinaa Suka Share (demo)</option></select></div>
+<div><label for="sr">View as</label><select id="sr"><option value="admin">Admin</option><option value="tutor">Tutor</option><option value="parent">Parent</option></select></div>
+<div><label for="sp">Package</label><select id="sp"><option value="basic">Basic</option><option value="starter">Starter</option><option value="premium" selected>Premium</option></select></div>
+</div></div></header>
+<div class="demo">Prototype with fictional people only. <span class="tag w">Working</span> runs in this demo and saves on this phone only. <span class="tag s">Simulated</span> shows the idea and does nothing real.</div>
+<nav><div class="wrap" id="nav"></div></nav>
+<main><div class="wrap" id="main"></div></main>
+<footer>Phase 0 prototype, Week 51 (14 to 20 Dec 2026). Package rules use the access-rule idea from Kinaa Educational Game Studio; calendar links and WhatsApp text follow Kinaa Digital Business Studio. Syllabus order is a sample, not checked against DSKP. <button class="btn sm" id="reset">Reset demo data</button></footer>
+<div class="toast" id="toast"></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Package rules (adapted from Game Studio decideAccess: a rule names the lowest plan, higher plans include lower ones)
+const RANK={basic:0,starter:1,premium:2},PKN={basic:'Basic',starter:'Starter',premium:'Premium'};
+const F={
+ portals:['Admin, Tutor and Parent portals','basic','w'],people:['Students and tutors','basic','w'],classes:['Group and 1-to-1 classes','basic','w'],
+ timetable:['Weekly timetable','basic','w'],reassign:['Flexible weekly tutor assignment','basic','w'],attendance:['Attendance','basic','w'],
+ records:['Lesson records','basic','w'],handover:['Tutor handover notes','basic','w'],zoom:['Manual Zoom links','basic','s'],calendar:['Add class to Google Calendar','basic','w'],
+ branding:['Centre logo and colours','starter','w'],reports:['Weekly parent progress report','starter','w'],nexttopic:['Recommended next topic','starter','w'],
+ fees:['Manual fee tracking','starter','w'],materials:['Homework and materials','starter','s'],youtube:['YouTube unlisted recordings','starter','s'],
+ analytics:['Analytics dashboard','premium','w'],allowance:['Automated tutor allowance','premium','w'],invoices:['Invoices','premium','s'],
+ gateway:['Payment gateway and access blocking','premium','s'],messaging:['Internal messaging','premium','s'],recording:['Automatic recording','premium','s']};
+const can=(f,p)=>RANK[p]>=RANK[F[f][1]];
+const tag=f=>F[f][2]==='w'?'<span class="tag w">Working</span>':'<span class="tag s">Simulated</span>';
+const locked=f=>`<div class="lock"><b>${esc(F[f][0])}</b><p class="mut">Part of the ${PKN[F[f][1]]} package. Switch the package at the top to preview it.</p></div>`;
+
+// Fictional data
+const SY={
+ am4:['Add Math T4',['Fungsi','Fungsi Kuadratik','Sistem Persamaan','Indeks, Surd dan Logaritma','Janjang','Hukum Linear','Geometri Koordinat','Vektor']],
+ m4:['Matematik T4',['Fungsi dan Persamaan Kuadratik','Asas Nombor','Penaakulan Logik','Operasi Set','Rangkaian dalam Teori Graf','Ketaksamaan Linear','Graf Gerakan']],
+ f4:['Fizik T4',['Pengukuran','Daya dan Gerakan I','Kegravitian','Haba','Gelombang','Cahaya dan Optik']],
+ s5:['Sains Tahun 5',['Kemahiran Saintifik','Manusia','Haiwan','Tumbuhan','Elektrik','Haba','Pelarutan']]};
+const C={
+ demo:{name:'Demo Tuition Centre',sub:'Online tuition centre',logo:'D',
+  tutors:{t1:'Cikgu Aina',t2:'Cikgu Farid',t3:'Teacher Mei Ling',t4:'Cikgu Haziq',t5:'Cikgu Sarah',t6:'Teacher Ravi'},
+  students:{a:'Adam',b:'Balqis',c:'Chong Wei',d:'Damia',e:'Ethan',f:'Farah',g:'Hakim',h:'Irdina',i:'Jia Hui',j:'Kavin',k:'Luqman',l:'Maisarah'},
+  classes:[['n1','Add Math T4 Group A','am4',0,'20:00','t1','abcd'],['n2','Matematik T4 Group','m4',1,'20:00','t2','efgh'],['n3','Fizik T4 Group','f4',2,'21:00','t3','ijk'],
+   ['n4','Add Math T4 1-to-1','am4',3,'17:00','t4','a'],['n5','Sains Tahun 5 Group','s5',5,'10:00','t5','bcfl'],['n6','Matematik T4 1-to-1','m4',4,'20:30','t6','h'],
+   ['n7','Add Math T4 Group B','am4',6,'15:00','t1','gkl'],['n8','Fizik T4 1-to-1','f4',5,'15:00','t2','j']]},
+ kss:{name:'Kinaa Suka Share',sub:'Online classes by Kinaa',logo:'K',
+  tutors:{u1:'Cikgu Purple',u2:'Cikgu Nurul',u3:'Cikgu Amir'},
+  students:{m:'Aisyah',n:'Danish',o:'Hana',p:'Irfan',q:'Nur Iman',r:'Rayyan',s:'Sofea',t:'Zara'},
+  classes:[['k1','Sains Tahun 5 Group','s5',0,'17:00','u1','mnop'],['k2','Matematik T4 Group','m4',2,'20:00','u2','qrs'],['k3','Add Math T4 1-to-1','am4',3,'21:00','u3','t'],['k4','Sains Tahun 5 1-to-1','s5',5,'09:00','u1','m']]}};
+const DAYS=['Mon 14 Dec','Tue 15 Dec','Wed 16 Dec','Thu 17 Dec','Fri 18 Dec','Sat 19 Dec','Sun 20 Dec'];
+const NOTES=['Good progress, most can do the basic questions.','Struggled with word problems, slow down next time.','Quiz done, two students need extra practice.','Covered examples 1 to 5, homework given.'];
+const HAND=['Start with a 5-minute recap, they forget quickly.','Damia is shy, ask her directly.','Use the whiteboard tool, it keeps them focused.','Check homework first, some did not finish.'];
+const FEE={demo:180,kss:120};
+const rnd=s=>{let x=0;for(const c of s)x=(x*31+c.charCodeAt(0))%9973;return x};
+function seed(){
+ const st={records:{},assign:{},paid:{},log:[]};
+ for(const id in C){const c=C[id],recs=[];
+  c.classes.forEach(([cid,,sub,,,tid,ss],ci)=>{
+   [49,50].forEach((wk,wi)=>{const t=wi+(ci%2);const r=rnd(cid+wk);const att={};[...ss].forEach((s,si)=>att[s]=(r+si)%7===0?'A':(r+si)%5===0?'L':'P');
+    recs.push({cid,week:wk,topic:SY[sub][1][Math.min(t,SY[sub][1].length-1)],score:wi===1&&ci%3===1?52:58+r%35,notes:NOTES[r%4],handover:HAND[(r+ci)%4],tutor:(wk===50&&ci===0)?Object.keys(c.tutors)[1]:tid,att});});
+  });
+  st.records[id]=recs;st.assign[id]={};st.paid[id]={};Object.keys(c.students).forEach((s,i)=>st.paid[id][s]=i%4!==1);st.log=[];}
+ return st;}
+let S;try{S=JSON.parse(localStorage.getItem('kinaa-lms-proto-v1'))}catch(e){}
+if(!S||!S.records)S=seed();
+const save=()=>{try{localStorage.setItem('kinaa-lms-proto-v1',JSON.stringify(S))}catch(e){}};
+const V={c:'demo',r:'admin',p:'premium',tab:'home',tutor:null,child:null,open:null};
+try{Object.assign(V,JSON.parse(sessionStorage.getItem('kinaa-lms-view'))||{})}catch(e){}
+
+const cen=()=>C[V.c];
+const cls=()=>cen().classes.map(([id,name,sub,day,time,tutor,ss])=>({id,name,sub,day,time,base:tutor,tutor:S.assign[V.c][id]||tutor,ss:[...ss],one:ss.length===1}));
+const tn=t=>cen().tutors[t]||t, sn=s=>cen().students[s]||s;
+const recs=cid=>S.records[V.c].filter(r=>r.cid===cid).sort((a,b)=>a.week-b.week);
+const thisWeek=cid=>recs(cid).find(r=>r.week===51);
+function nextTopic(c){const rs=recs(c.id),list=SY[c.sub][1],done=new Set(rs.map(r=>r.topic)),last=rs[rs.length-1];
+ if(last&&last.score<60)return{topic:last.topic,why:`Last class scored ${last.score}% on ${last.topic}, so revise it first.`};
+ const far=Math.max(-1,...list.map((t,i)=>done.has(t)?i:-1)),n=list[far+1];return n?{topic:n,why:'Next topic after the furthest one taught, in syllabus order.'}:{topic:'Revision and past papers',why:'All listed topics are done.'};}
+function gcal(c){const d=14+c.day,[h,m]=c.time.split(':').map(Number),p=x=>String(x).padStart(2,'0'),s=`202612${p(d)}T${p(h)}${p(m)}00`,e=`202612${p(d)}T${p(h+1)}${p(m)}00`;
+ return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(c.name)+'&dates='+s+'/'+e+'&ctz=Asia/Kuala_Lumpur';}
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)};
+const copy=txt=>{navigator.clipboard?.writeText(txt).then(()=>toast('Copied. Paste it in WhatsApp.'),()=>toast('Copy was blocked here.'))};
+
+const TABS={admin:[['home','Home'],['timetable','Timetable'],['people','People'],['fees','Fees','fees'],['insights','Insights','analytics'],['allowance','Allowance','allowance'],['packages','Packages']],
+ tutor:[['myweek','My week'],['handover','Handover'],['packages','Packages']],
+ parent:[['report','Weekly report'],['classes','Classes'],['payments','Payments','fees'],['packages','Packages']]};
+function render(){
+ const c=cen(),brand=can('branding',V.p);
+ document.body.dataset.c=V.c;document.body.dataset.b=brand?'on':'off';
+ $('logo').textContent=brand?c.logo:'L';$('cname').textContent=brand?c.name:c.name+' LMS';$('csub').textContent=brand?c.sub:'Standard look (own logo and colours from Starter)';
+ $('sc').value=V.c;$('sr').value=V.r;$('sp').value=V.p;
+ const tabs=TABS[V.r];if(!tabs.some(t=>t[0]===V.tab))V.tab=tabs[0][0];
+ $('nav').innerHTML=tabs.map(([k,l,f])=>`<button data-tab="${k}" class="${V.tab===k?'on':''}">${l}${f&&!can(f,V.p)?`<span class="lk">${PKN[F[f][1]]}</span>`:''}</button>`).join('');
+ if(V.r==='tutor'&&!c.tutors[V.tutor])V.tutor=Object.keys(c.tutors)[0];
+ if(V.r==='parent'&&!c.students[V.child])V.child=Object.keys(c.students)[0];
+ $('main').innerHTML=(VIEWS[V.tab]||VIEWS.home)();
+ try{sessionStorage.setItem('kinaa-lms-view',JSON.stringify(V))}catch(e){}
+}
+function classCard(c,mode){
+ const r=thisWeek(c.id),moved=c.tutor!==c.base;
+ let h=`<div class="card cls"><div class="time">${c.time}</div><div><div class="row"><b>${esc(c.name)}</b><span class="pill">${c.one?'1-to-1':'Group of '+c.ss.length}</span>${r?'<span class="tag w">Done</span>':''}</div>`;
+ h+=`<div class="mut">${esc(c.one?sn(c.ss[0]):c.ss.map(sn).join(', '))}</div>`;
+ if(mode==='admin'){h+=`<label class="mut" for="as-${c.id}">Tutor this week${moved?' (relief, normal: '+esc(tn(c.base))+')':''}</label><select class="f" id="as-${c.id}" data-assign="${c.id}">${Object.keys(cen().tutors).map(t=>`<option value="${t}" ${t===c.tutor?'selected':''}>${esc(tn(t))}</option>`).join('')}</select>`}
+ else h+=`<div class="mut">Tutor: ${esc(tn(c.tutor))}</div>`;
+ h+=`<div class="row" style="margin-top:8px"><button class="btn sm" data-zoom="${c.id}">Zoom link</button> ${tag('zoom')}<a class="btn sm" style="display:inline-flex;align-items:center;text-decoration:none" href="${gcal(c)}" target="_blank" rel="noopener">Add to calendar</a>`;
+ if(mode==='tutor')h+=`<button class="btn sm p" data-open="${c.id}">${r?'Edit record':'Take class'}</button>`;
+ return h+'</div></div></div>';}
+function week(list,mode){let h='';DAYS.forEach((d,i)=>{const l=list.filter(c=>c.day===i).sort((a,b)=>a.time.localeCompare(b.time));if(l.length)h+=`<div class="day">${d}</div><div class="grid">${l.map(c=>classCard(c,mode)).join('')}</div>`});return h||'<p class="mut">No classes this week.</p>';}
+function rate(list){let p=0,n=0;S.records[V.c].forEach(r=>{if(list&&!list.includes(r.cid))return;for(const k in r.att){n++;if(r.att[k]!=='A')p++}});return n?Math.round(p/n*100):0;}
+
+const VIEWS={
+ home(){const c=cen(),L=cls(),done=L.filter(x=>thisWeek(x.id)).length,other=V.c==='demo'?'kss':'demo';
+  return `<h2>Week 51 at a glance</h2><p class="sub">Admin view for ${esc(c.name)}.</p>
+  <div class="kpis"><div class="kpi"><b>${Object.keys(c.students).length}</b><span>Students</span></div><div class="kpi"><b>${Object.keys(c.tutors).length}</b><span>Tutors</span></div><div class="kpi"><b>${L.length}</b><span>Classes this week</span></div><div class="kpi"><b>${done}/${L.length}</b><span>Classes recorded</span></div><div class="kpi"><b>${rate()}%</b><span>Attendance</span></div></div>
+  <div class="grid"><div class="card"><h3>Data kept apart ${'<span class="tag s">Simulated</span>'}</h3><p class="mut">This admin sees only ${esc(c.name)} students. ${esc(C[other].name)} has ${Object.keys(C[other].students).length} students that never show here.</p><button class="btn" data-x="iso">Try to open a ${esc(C[other].name)} student</button><p class="mut" id="iso"></p></div>
+  <div class="card"><h3>Recent changes ${tag('reassign')}</h3>${S.log.filter(l=>l.c===V.c).slice(-4).reverse().map(l=>`<div class="note">${esc(l.t)}</div>`).join('')||'<p class="mut">Reassign a tutor in Timetable and it shows here.</p>'}</div>
+  <div class="card"><h3>Messages ${tag('messaging')}</h3>${can('messaging',V.p)?'<div class="note">Parent of Adam: Can class move to 9 PM next week?</div><button class="btn sm" data-sim>Reply</button>':'<p class="mut">Internal messaging comes with Premium.</p>'}</div></div>`;},
+ timetable(){return `<h2>Weekly timetable</h2><p class="sub">Change the tutor for this week only. The normal tutor comes back next week. ${tag('reassign')}</p>${week(cls(),'admin')}`;},
+ people(){const c=cen(),L=cls();return `<h2>Students and tutors</h2><p class="sub">${tag('people')}</p><div class="grid"><div class="card"><h3>Students</h3><table><tr><th>Name</th><th>Classes</th><th>Attend.</th></tr>${Object.entries(c.students).map(([k,n])=>{const my=L.filter(x=>x.ss.includes(k));let p=0,t=0;S.records[V.c].forEach(r=>{if(r.att[k]){t++;if(r.att[k]!=='A')p++}});return `<tr><td>${esc(n)}</td><td>${my.length}</td><td>${t?Math.round(p/t*100):0}%</td></tr>`}).join('')}</table></div>
+  <div class="card"><h3>Tutors</h3><table><tr><th>Name</th><th>Classes this week</th></tr>${Object.entries(c.tutors).map(([k,n])=>`<tr><td>${esc(n)}</td><td>${L.filter(x=>x.tutor===k).length}</td></tr>`).join('')}</table><p class="mut">Freelance tutors see only the classes given to them this week.</p></div></div>`;},
+ fees(){if(!can('fees',V.p))return locked('fees');const c=cen();return `<h2>Fees for December</h2><p class="sub">Tick when a parent pays. ${tag('fees')} Fictional fee RM${FEE[V.c]} a month.</p><div class="card"><table><tr><th>Student</th><th>Paid</th><th>Remind</th></tr>${Object.entries(c.students).map(([k,n])=>`<tr><td>${esc(n)}</td><td><input type="checkbox" style="width:24px;height:24px" data-paid="${k}" ${S.paid[V.c][k]?'checked':''} aria-label="Paid ${esc(n)}"></td><td>${S.paid[V.c][k]?'':`<button class="btn sm" data-remind="${k}">Copy text</button>`}</td></tr>`).join('')}</table></div>
+  <div class="grid" style="margin-top:12px"><div class="card"><h3>Invoices ${tag('invoices')}</h3>${can('invoices',V.p)?'<button class="btn" data-sim>Make December invoices</button>':'<p class="mut">Premium.</p>'}</div><div class="card"><h3>Online payment ${tag('gateway')}</h3>${can('gateway',V.p)?'<p class="mut">Parents pay by FPX or DuitNow; access pauses after 7 days unpaid.</p><button class="btn" data-sim>See payment page</button>':'<p class="mut">Premium.</p>'}</div></div>`;},
+ insights(){if(!can('analytics',V.p))return locked('analytics');const L=cls(),subs={};S.records[V.c].forEach(r=>{const s=L.find(x=>x.id===r.cid).sub;(subs[s]=subs[s]||[]).push(r.score)});
+  return `<h2>Attendance is ${rate()}% across all classes</h2><p class="sub">${tag('analytics')} From the fictional records.</p><div class="grid"><div class="card"><h3>Attendance by class</h3>${L.map(x=>{const v=rate([x.id]);return `<div class="mut">${esc(x.name)} · ${v}%</div><div class="bar"><i style="width:${v}%"></i></div>`}).join('')}</div>
+  <div class="card"><h3>Average class score by subject</h3>${Object.entries(subs).map(([s,a])=>{const v=Math.round(a.reduce((x,y)=>x+y,0)/a.length);return `<div class="mut">${SY[s][0]} · ${v}%</div><div class="bar"><i style="width:${v}%"></i></div>`}).join('')}</div></div>`;},
+ allowance(){if(!can('allowance',V.p))return locked('allowance');const rate=V.c==='demo'?30:35,t={};S.records[V.c].forEach(r=>{t[r.tutor]=(t[r.tutor]||0)+1});
+  return `<h2>Tutor allowance, weeks 49 to 51</h2><p class="sub">${tag('allowance')} Counted from recorded classes at a fictional RM${rate} per 1-hour class.</p><div class="card"><table><tr><th>Tutor</th><th>Classes</th><th>Allowance</th></tr>${Object.entries(cen().tutors).map(([k,n])=>`<tr><td>${esc(n)}</td><td>${t[k]||0}</td><td>RM${(t[k]||0)*rate}</td></tr>`).join('')}</table></div>`;},
+ myweek(){const c=cen(),L=cls().filter(x=>x.tutor===V.tutor);
+  let h=`<h2>My classes this week</h2><label class="mut" for="who">Signed in as (demo)</label><select class="f" id="who" data-who>${Object.entries(c.tutors).map(([k,n])=>`<option value="${k}" ${k===V.tutor?'selected':''}>${esc(n)}</option>`).join('')}</select><p class="sub">This tutor sees only the classes given to them this week.</p>`;
+  if(V.open){const x=cls().find(y=>y.id===V.open);if(x&&x.tutor===V.tutor)return h+lessonForm(x);}
+  return h+week(L,'tutor');},
+ handover(){const L=cls().filter(x=>x.tutor===V.tutor);return `<h2>Handover notes</h2><p class="sub">What the last tutors wrote, before you teach. ${tag('handover')}</p>${L.map(x=>{const rs=recs(x.id).slice(-3).reverse();return `<div class="card" style="margin-bottom:12px"><h3>${esc(x.name)}</h3>${rs.map(r=>`<div class="note"><b>Week ${r.week}, ${esc(tn(r.tutor))}:</b> ${esc(r.topic)}, class score ${r.score}%. ${esc(r.handover)}</div>`).join('')}${can('nexttopic',V.p)?recBox(x):''}</div>`}).join('')||'<p class="mut">No classes for this tutor this week.</p>'}`;},
+ report(){const c=cen(),k=V.child,L=cls().filter(x=>x.ss.includes(k));
+  let h=`<h2>${esc(sn(k))}'s week</h2><label class="mut" for="kid">Signed in as parent of (demo)</label><select class="f" id="kid" data-kid>${Object.entries(c.students).map(([s,n])=>`<option value="${s}" ${s===k?'selected':''}>${esc(n)}</option>`).join('')}</select>`;
+  if(!can('reports',V.p))return h+'<p class="sub">Basic shows class times and attendance only.</p>'+L.map(x=>{const r=thisWeek(x.id)||recs(x.id).slice(-1)[0];return `<div class="card" style="margin-top:12px"><b>${esc(x.name)}</b><div class="mut">${DAYS[x.day]}, ${x.time} · Attendance: ${r?{P:'Present',L:'Late',A:'Absent'}[r.att[k]]+' (week '+r.week+')':'not yet'}</div></div>`}).join('')+'<div style="margin-top:12px">'+locked('reports')+'</div>';
+  h+=`<p class="sub">Weekly progress report ${tag('reports')}</p>`;
+  L.forEach(x=>{const rs=recs(x.id),r=rs[rs.length-1],n=nextTopic(x);
+   h+=`<div class="card" style="margin-bottom:12px"><h3>${esc(x.name)}</h3><div class="mut">Tutor ${esc(tn(r?r.tutor:x.tutor))} · Week ${r?r.week:'-'} · ${r?{P:'Present',L:'Late',A:'Absent'}[r.att[k]]:'No class yet'}</div>${r?`<p><b>Topic:</b> ${esc(r.topic)}<br><b>Class score:</b> ${r.score}%</p><div class="bar"><i style="width:${r.score}%"></i></div><div class="note">${esc(r.notes)}</div>`:''}${can('nexttopic',V.p)?`<div class="rec" style="margin-top:8px"><small>Next class will cover</small><div><b>${esc(n.topic)}</b></div></div>`:''}
+   <div class="row" style="margin-top:8px"><button class="btn sm" data-wa="${x.id}">Copy WhatsApp text</button><span class="tag w">Working</span><button class="btn sm" data-sim>Download PDF</button><span class="tag s">Simulated</span></div></div>`});
+  return h;},
+ classes(){const L=cls().filter(x=>x.ss.includes(V.child));return `<h2>${esc(sn(V.child))}'s classes</h2><p class="sub">Times are Malaysia time.</p>${week(L,'parent')}<div class="grid" style="margin-top:12px"><div class="card"><h3>Homework and notes ${tag('materials')}</h3>${can('materials',V.p)?'<div class="note">Latihan Bab 2 (PDF, sample)</div><button class="btn sm" data-sim>Open</button>':'<p class="mut">Starter.</p>'}</div><div class="card"><h3>Class recordings ${tag('youtube')}</h3>${can('youtube',V.p)?'<div class="note">Week 50 recording (YouTube unlisted, sample)</div><button class="btn sm" data-sim>Watch</button>':'<p class="mut">Starter.</p>'}${can('recording',V.p)?'<p class="mut">Premium: recordings added by themselves after each class <span class="tag s">Simulated</span></p>':''}</div></div>`;},
+ payments(){if(!can('fees',V.p))return locked('fees');const paid=S.paid[V.c][V.child];return `<h2>December fees ${paid?'are paid':'are not paid yet'}</h2><p class="sub">Fictional fee RM${FEE[V.c]}. ${tag('fees')}</p><div class="card">${paid?'<p>Thank you. The centre marked this as paid.</p>':'<p>The centre has not marked a payment yet.</p>'}${can('gateway',V.p)?'<button class="btn p" data-sim>Pay online</button> <span class="tag s">Simulated</span>':'<p class="mut">Online payment comes with Premium.</p>'}</div>`;},
+ packages(){const rows=Object.entries(F);return `<h2>What each package includes</h2><p class="sub">Use the Package menu at the top to see each one in action. Higher packages include everything below them.</p><div class="card"><table><tr><th>Feature</th><th>Basic</th><th>Starter</th><th>Premium</th></tr>${rows.map(([k,[l,m,s]])=>`<tr><td>${esc(l)} ${s==='s'?'<span class="tag s">Sim.</span>':''}</td>${['basic','starter','premium'].map(p=>`<td class="${RANK[p]>=RANK[m]?'yes':'no'}">${RANK[p]>=RANK[m]?'✓':'·'}</td>`).join('')}</tr>`).join('')}</table></div><p class="mut">Prices are not set in this prototype.</p>`;}
+};
+function recBox(x){const n=nextTopic(x);return `<div class="rec"><small>Recommended next topic</small><div><b>${esc(n.topic)}</b></div><small>${esc(n.why)}</small></div>`;}
+function lessonForm(x){const r=thisWeek(x.id)||{},list=SY[x.sub][1],n=nextTopic(x),last=recs(x.id).filter(y=>y.week<51).slice(-1)[0],top=r.topic||(can('nexttopic',V.p)?n.topic:list[0]);
+ return `<div class="card"><div class="row"><h3 class="sp">${esc(x.name)} · ${DAYS[x.day]}</h3><button class="btn sm" data-close>Back</button></div>
+ ${last?`<div class="note"><b>Handover from ${esc(tn(last.tutor))}:</b> ${esc(last.handover)}</div>`:''}${can('nexttopic',V.p)?recBox(x):''}
+ <h3 style="margin-top:12px">Attendance ${tag('attendance')}</h3><p class="mut">Tap to change.</p>${x.ss.map(s=>{const v=(r.att||{})[s]||'N';return `<div class="att"><span>${esc(sn(s))}</span><button class="${v}" data-att="${s}" data-v="${v}">${{P:'Present',L:'Late',A:'Absent',N:'Not marked'}[v]}</button></div>`}).join('')}
+ <h3 style="margin-top:12px">Lesson record ${tag('records')}</h3>
+ <label class="mut" for="lt">Topic taught</label><select class="f" id="lt">${list.map(t=>`<option ${t===top?'selected':''}>${esc(t)}</option>`).join('')}</select>
+ <label class="mut" for="ls">Class score (%)</label><input class="f" id="ls" type="number" min="0" max="100" value="${r.score??70}">
+ <label class="mut" for="ln">Notes for parents</label><textarea class="f" id="ln">${esc(r.notes||'')}</textarea>
+ <label class="mut" for="lh">Handover note for the next tutor</label><textarea class="f" id="lh">${esc(r.handover||'')}</textarea>
+ ${can('materials',V.p)?`<label class="mut" for="lm">Homework (Starter) <span class="tag s">Simulated</span></label><input class="f" id="lm" placeholder="e.g. Latihan 2.1, no 1 to 5">`:''}
+ <div class="row" style="margin-top:12px"><button class="btn p" data-savelesson="${x.id}">Save record</button></div></div>`;}
+const draft={};
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='sc'){V.c=t.value;V.open=null;V.tutor=null;V.child=null;render();}
+ else if(t.id==='sr'){V.r=t.value;V.open=null;render();}
+ else if(t.id==='sp'){V.p=t.value;render();toast(PKN[V.p]+' package preview');}
+ else if(t.dataset.who!==undefined){V.tutor=t.value;V.open=null;render();}
+ else if(t.dataset.kid!==undefined){V.child=t.value;render();}
+ else if(t.dataset.assign){const c=cls().find(y=>y.id===t.dataset.assign);if(t.value===c.base)delete S.assign[V.c][c.id];else S.assign[V.c][c.id]=t.value;S.log.push({c:V.c,t:`${c.name}: ${tn(t.value)} teaches this week${t.value===c.base?' (back to normal)':', instead of '+tn(c.base)}.`});save();render();toast('Tutor changed for this week');}
+ else if(t.dataset.paid){S.paid[V.c][t.dataset.paid]=t.checked;save();render();}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab){V.tab=d.tab;V.open=null;render();scrollTo(0,0);}
+ else if(d.open){V.open=d.open;render();scrollTo(0,0);}
+ else if(d.close!==undefined){V.open=null;render();}
+ else if(d.att){const nx={N:'P',P:'L',L:'A',A:'P'}[d.v];d.v=nx;b.className=nx;b.textContent={P:'Present',L:'Late',A:'Absent'}[nx];}
+ else if(d.savelesson){const x=cls().find(y=>y.id===d.savelesson),att={};document.querySelectorAll('[data-att]').forEach(a=>att[a.dataset.att]=a.dataset.v==='N'?'P':a.dataset.v);
+  const sc=Math.max(0,Math.min(100,+$('ls').value||0));const rec={cid:x.id,week:51,topic:$('lt').value,score:sc,notes:$('ln').value.trim()||'Class done.',handover:$('lh').value.trim()||'No special notes.',tutor:V.tutor,att};
+  S.records[V.c]=S.records[V.c].filter(r=>!(r.cid===x.id&&r.week===51));S.records[V.c].push(rec);save();V.open=null;render();toast('Saved. Parents and the next tutor can see it now.');}
+ else if(d.zoom){toast('Simulated: opens the Zoom link the admin typed in, e.g. zoom.us/j/000 000 0000');}
+ else if(d.sim!==undefined){toast('Simulated in this prototype: nothing was sent or created.');}
+ else if(d.x==='iso'){$('iso').textContent='Blocked: that student belongs to another centre. In the real system the database refuses this, not just the screen.';}
+ else if(d.remind){copy(`Salam, ini peringatan mesra daripada ${cen().name}: yuran Disember untuk ${sn(d.remind)} (RM${FEE[V.c]}) belum diterima. Terima kasih.`);}
+ else if(d.wa){const x=cls().find(y=>y.id===d.wa),r=recs(x.id).slice(-1)[0],n=nextTopic(x),k=V.child;
+  copy(`Laporan mingguan ${sn(k)} (${x.name}), minggu ${r.week}\nKehadiran: ${{P:'Hadir',L:'Lewat',A:'Tidak hadir'}[r.att[k]]}\nTopik: ${r.topic}\nSkor kelas: ${r.score}%\nCatatan tutor: ${r.notes}\nKelas seterusnya: ${n.topic}\n- ${cen().name}`);}
+});
+$('reset').onclick=()=>{S=seed();save();V.open=null;render();toast('Demo data reset');};
+render();
+}
+</script>
+</body>
+</html>

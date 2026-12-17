@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabaran Add Math Form 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120f2b;--card:#1d1942;--line:#2f2a63;--txt:#f4f2ff;--mut:#a9a3d6;--acc:#ffd23f;--ok:#3ddc97;--bad:#ff5d73;--pri:#7b5cff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;background:radial-gradient(circle at 20% 0%,#2a1f6b 0,var(--bg) 55%);color:var(--txt);min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:26px;margin:6px 0 4px;line-height:1.15}
+.sub{color:var(--mut);margin:0 0 18px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 10px 30px #0006}
+.btn{font:600 16px Poppins;border:0;border-radius:14px;padding:14px 18px;cursor:pointer;background:var(--pri);color:#fff;width:100%;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--mut)}
+.btn.yellow{background:var(--acc);color:#1b1400}
+.hud{display:flex;gap:8px;align-items:center;margin-bottom:12px;font-size:13px;color:var(--mut)}
+.pill{background:#0006;border:1px solid var(--line);border-radius:99px;padding:5px 11px;white-space:nowrap}
+.pill b{color:var(--txt)}
+.grow{flex:1}
+.bar{height:8px;background:#0006;border-radius:9px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--acc),var(--bad));width:100%;transition:width .2s linear}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:#1b1400;background:var(--acc);border-radius:8px;padding:3px 9px;margin-bottom:10px}
+.q{font-size:20px;font-weight:600;line-height:1.45;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;font:500 17px Poppins;color:var(--txt);background:#ffffff0d;border:2px solid var(--line);border-radius:14px;padding:13px 15px;cursor:pointer;display:flex;gap:12px;align-items:center}
+.opt span.k{width:30px;height:30px;flex:none;border-radius:9px;background:#ffffff14;display:grid;place-items:center;font-weight:800;font-size:14px}
+.opt.ok{border-color:var(--ok);background:#3ddc9722}
+.opt.bad{border-color:var(--bad);background:#ff5d7322;animation:shake .35s}
+.opt:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.exp{margin-top:16px;padding:14px;border-radius:14px;background:#0005;border-left:4px solid var(--acc);display:none}
+.exp h3{margin:0 0 6px;font-size:16px}
+.exp ol{margin:6px 0 0;padding-left:20px;line-height:1.6}
+.exp .vid{margin-top:12px}
+video{width:100%;border-radius:12px;background:#000;max-height:360px}
+.next{margin-top:14px;display:none}
+.pop{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);font-size:44px;font-weight:800;opacity:0;pointer-events:none;text-shadow:0 6px 24px #000a;transition:all .35s cubic-bezier(.3,1.6,.6,1)}
+.pop.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.chip{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--mut)}
+.big{font-size:64px;font-weight:800;text-align:center;margin:6px 0;color:var(--acc)}
+.center{text-align:center}
+.row{display:flex;gap:10px;margin-top:12px}
+.teacher{margin-top:14px;font-size:13px;color:var(--mut)}
+.teacher summary{cursor:pointer;color:var(--txt);font-weight:600}
+.tlist{display:grid;gap:8px;margin-top:10px;max-height:300px;overflow:auto}
+.trow{display:flex;gap:8px;align-items:center;background:#0004;border-radius:10px;padding:8px 10px}
+.trow .t{flex:1;font-size:12px}
+.trow label{font-size:12px;background:var(--pri);color:#fff;border-radius:8px;padding:6px 9px;cursor:pointer;white-space:nowrap}
+.trow input{display:none}
+.has{color:var(--ok);font-weight:600}
+svg text{font-family:Poppins}
+.review{margin-top:12px;display:grid;gap:6px;font-size:13px;text-align:left}
+.review div{background:#0004;border-radius:10px;padding:8px 10px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="pop" id="pop"></div>
+<script>
+const Q = [
+ {b:"Bab 1 · Fungsi",q:"Diberi f(x) = 2x + 3 dan g(x) = x². Cari nilai gf(1).",o:["25","11","13","5"],a:0,
+  s:["gf(1) = g(f(1)), jadi kira f(1) dulu","f(1) = 2(1) + 3 = 5","g(5) = 5² = 25"]},
+ {b:"Bab 1 · Fungsi",q:"Diberi f(x) = 3x − 4. Cari nilai f⁻¹(5).",o:["11","3","⅓","9"],a:1,
+  s:["Katakan f⁻¹(5) = x, maka f(x) = 5","3x − 4 = 5","3x = 9, jadi x = 3"]},
+ {b:"Bab 1 · Fungsi",q:"Fungsi f(x) = (x + 1)/(x − 2) tidak tertakrif apabila x = ?",o:["−1","1","2","0"],a:2,
+  s:["Fungsi pecahan tak tertakrif bila penyebut = 0","x − 2 = 0","x = 2"]},
+ {b:"Bab 2 · Fungsi Kuadratik",q:"Cari punca-punca bagi x² − 5x + 6 = 0.",o:["x = 2 dan x = 3","x = −2 dan x = −3","x = 1 dan x = 6","x = −1 dan x = 6"],a:0,
+  s:["Faktorkan: cari dua nombor, hasil darab 6 dan hasil tambah −5","(x − 2)(x − 3) = 0","x = 2 atau x = 3"]},
+ {b:"Bab 2 · Fungsi Kuadratik",q:"Bagi f(x) = −(x − 3)² + 7, yang manakah BENAR?",o:["Nilai minimum 7 pada x = 3","Nilai maksimum 7 pada x = 3","Nilai maksimum 3 pada x = 7","Nilai minimum −7 pada x = −3"],a:1,graph:true,
+  s:["Bentuk verteks: f(x) = a(x − h)² + k, titik pusingan (h, k)","a = −1 < 0, graf berbentuk ∩, jadi ada nilai MAKSIMUM","h = 3, k = 7 → maksimum 7 pada x = 3"]},
+ {b:"Bab 2 · Fungsi Kuadratik",q:"Persamaan x² + 4x + k = 0 mempunyai dua punca sama. Cari k.",o:["−4","2","16","4"],a:3,
+  s:["Dua punca sama → b² − 4ac = 0","4² − 4(1)(k) = 0","16 − 4k = 0, jadi k = 4"]},
+ {b:"Bab 2 · Fungsi Kuadratik",q:"Jenis punca bagi 2x² − 3x + 5 = 0 ialah…",o:["Dua punca nyata berbeza","Dua punca nyata sama","Tiada punca nyata","Satu punca sahaja"],a:2,
+  s:["Kira pembeza layan b² − 4ac","(−3)² − 4(2)(5) = 9 − 40 = −31","−31 < 0 → tiada punca nyata"]},
+ {b:"Bab 3 · Sistem Persamaan",q:"Selesaikan: x + y = 4 dan xy = 3.",o:["(1, 3) dan (3, 1)","(2, 2) sahaja","(−1, 5) dan (5, −1)","(4, 0) dan (0, 4)"],a:0,
+  s:["Dari persamaan linear: y = 4 − x","Ganti: x(4 − x) = 3 → x² − 4x + 3 = 0","(x − 1)(x − 3) = 0 → x = 1, y = 3 atau x = 3, y = 1"]},
+ {b:"Bab 4 · Indeks, Surd & Logaritma",q:"Selesaikan 2ˣ⁺¹ = 32.",o:["x = 5","x = 4","x = 16","x = 6"],a:1,
+  s:["Tulis 32 dalam asas 2: 32 = 2⁵","2ˣ⁺¹ = 2⁵ → x + 1 = 5","x = 4"]},
+ {b:"Bab 4 · Indeks, Surd & Logaritma",q:"Ringkaskan √50 + √18.",o:["√68","8√2","4√17","2√34"],a:1,
+  s:["√50 = √(25 × 2) = 5√2","√18 = √(9 × 2) = 3√2","5√2 + 3√2 = 8√2"]},
+ {b:"Bab 4 · Indeks, Surd & Logaritma",q:"Nilaikan log₂ 8 + log₂ 4.",o:["5","6","12","32"],a:0,
+  s:["log₂ 8 = 3 kerana 2³ = 8","log₂ 4 = 2 kerana 2² = 4","3 + 2 = 5 (atau log₂ 32 = 5)"]},
+ {b:"Bab 4 · Indeks, Surd & Logaritma",q:"Jika log₃ x = 4, cari x.",o:["12","64","81","7"],a:2,
+  s:["Tukar ke bentuk indeks: log₃ x = 4 ⇔ x = 3⁴","3⁴ = 81","x = 81"]},
+ {b:"Bab 5 · Janjang",q:"Janjang aritmetik 3, 7, 11, … Cari sebutan ke-10.",o:["43","39","40","35"],a:1,
+  s:["a = 3, d = 7 − 3 = 4","Tₙ = a + (n − 1)d","T₁₀ = 3 + 9(4) = 39"]},
+ {b:"Bab 5 · Janjang",q:"Janjang geometri 2, 6, 18, … Cari sebutan ke-5.",o:["54","486","162","96"],a:2,
+  s:["a = 2, r = 6 ÷ 2 = 3","Tₙ = arⁿ⁻¹","T₅ = 2(3⁴) = 2(81) = 162"]},
+ {b:"Bab 5 · Janjang",q:"Hasil tambah hingga ketakterhinggaan bagi janjang geometri 8, 4, 2, 1, … ialah",o:["15","16","∞","32"],a:1,
+  s:["a = 8, r = ½ (|r| < 1, jadi S∞ wujud)","S∞ = a / (1 − r)","S∞ = 8 / ½ = 16"]},
+ {b:"Bab 7 · Geometri Koordinat",q:"Cari titik tengah bagi A(2, 4) dan B(6, −2).",o:["(4, 3)","(8, 2)","(4, 1)","(2, −3)"],a:2,
+  s:["Titik tengah = ((x₁ + x₂)/2, (y₁ + y₂)/2)","x = (2 + 6)/2 = 4","y = (4 + (−2))/2 = 1 → (4, 1)"]},
+ {b:"Bab 7 · Geometri Koordinat",q:"Kecerunan garis lurus 2y = 4x + 6 ialah",o:["4","3","2","6"],a:2,
+  s:["Tukar ke bentuk y = mx + c","Bahagi dengan 2: y = 2x + 3","m = 2"]},
+ {b:"Bab 8 · Vektor",q:"Cari magnitud vektor 3i + 4j.",o:["7","5","25","1"],a:1,
+  s:["|xi + yj| = √(x² + y²)","√(3² + 4²) = √(9 + 16)","√25 = 5 unit"]},
+ {b:"Bab 9 · Penyelesaian Segi Tiga",q:"Segi tiga dengan a = 6 cm, b = 8 cm dan sudut C = 30°. Luasnya ialah",o:["24 cm²","48 cm²","12 cm²","20.8 cm²"],a:2,
+  s:["Luas = ½ab sin C","= ½(6)(8) sin 30°","= 24 × 0.5 = 12 cm²"]},
+ {b:"Bab 10 · Nombor Indeks",q:"Harga barang RM40 pada 2020 dan RM50 pada 2022. Indeks harga 2022 (asas 2020) ialah",o:["80","125","110","150"],a:1,
+  s:["I = (Q₁ / Q₀) × 100","= (50 / 40) × 100","= 125"]}
+];
+const N = 12, TIME = 30;
+const videos = {}; // key: question index -> object URL (this browser session only)
+let order=[], i=0, score=0, streak=0, best=0, correct=0, timer=null, left=TIME, log=[];
+const app=document.getElementById('app');
+const shuffle=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+let actx=null;
+function beep(f,d=0.12,type='sine',v=0.12){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,actx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+d);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}}
+function pop(t,c){const p=document.getElementById('pop');p.textContent=t;p.style.color=c;p.classList.add('show');setTimeout(()=>p.classList.remove('show'),700)}
+const chapters=[...new Set(Q.map(x=>x.b))];
+
+function home(){
+ clearInterval(timer);
+ app.innerHTML=`<h1>🧮 Cabaran Add Math<br>Form 4</h1>
+ <p class="sub">${N} soalan campuran · ${TIME} saat setiap soalan · bonus streak 🔥</p>
+ <div class="card">
+  <b>Bab yang diuji</b>
+  <div class="chips">${chapters.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
+  <button class="btn yellow" id="go">Mula Main ▶</button>
+  <details class="teacher"><summary>🎬 Mod Cikgu: tambah video penerangan</summary>
+   <p>Pilih fail video dari peranti untuk mana-mana soalan. Video akan muncul dalam penerangan selepas murid menjawab. Video hanya tersimpan dalam pelayar ini sehingga halaman ditutup.</p>
+   <div class="tlist">${Q.map((x,k)=>`<div class="trow"><div class="t">${k+1}. ${x.q}<br><span id="vs${k}" class="${videos[k]?'has':''}">${videos[k]?'✓ Video ditambah':'Tiada video'}</span></div><label>Pilih video<input type="file" accept="video/*" data-k="${k}"></label></div>`).join('')}</div>
+  </details>
+ </div>`;
+ document.getElementById('go').onclick=start;
+ app.querySelectorAll('input[type=file]').forEach(inp=>inp.onchange=e=>{const f=e.target.files[0];if(!f)return;const k=+e.target.dataset.k;if(videos[k])URL.revokeObjectURL(videos[k]);videos[k]=URL.createObjectURL(f);const s=document.getElementById('vs'+k);s.textContent='✓ '+f.name;s.className='has'});
+}
+function start(){order=shuffle(Q.map((_,k)=>k)).slice(0,N);i=0;score=0;streak=0;best=0;correct=0;log=[];beep(660,.1);show()}
+function show(){
+ const k=order[i],x=Q[k];
+ const idx=shuffle([0,1,2,3]);
+ left=TIME;
+ app.innerHTML=`<div class="hud"><span class="pill">Soalan <b>${i+1}/${N}</b></span><span class="pill">Markah <b>${score}</b></span><span class="grow"></span><span class="pill">🔥 <b>${streak}</b></span><span class="pill">⏱ <b id="t">${left}</b></span></div>
+ <div class="bar"><i id="bar"></i></div>
+ <div class="card"><span class="tag">${x.b}</span><p class="q">${x.q}</p>
+ <div class="opts">${idx.map((oi,n)=>`<button class="opt" data-o="${oi}"><span class="k">${'ABCD'[n]}</span><span>${x.o[oi]}</span></button>`).join('')}</div>
+ <div class="exp" id="exp"></div>
+ <button class="btn next" id="next">${i+1<N?'Soalan seterusnya →':'Lihat keputusan 🏆'}</button></div>`;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.o));
+ document.getElementById('next').onclick=()=>{i++;i<N?show():result()};
+ clearInterval(timer);
+ timer=setInterval(()=>{left--;document.getElementById('t').textContent=left;document.getElementById('bar').style.width=(left/TIME*100)+'%';if(left<=5&&left>0)beep(880,.05,'square',.05);if(left<=0)answer(-1)},1000);
+}
+function graphSVG(){
+ // y = -(x-3)^2 + 7, x from -0.5 to 6.5
+ const sx=x=>30+x*36, sy=y=>200-y*22; let d='';
+ for(let x=-0.6;x<=6.61;x+=0.1){const y=-((x-3)**2)+7;d+=(d?'L':'M')+sx(x).toFixed(1)+','+sy(y).toFixed(1)}
+ return `<svg viewBox="0 0 280 230" width="100%" style="max-width:340px;display:block;margin:10px auto 0">
+ <line x1="10" y1="${sy(0)}" x2="275" y2="${sy(0)}" stroke="#a9a3d6" stroke-width="1"/><line x1="${sx(0)}" y1="10" x2="${sx(0)}" y2="225" stroke="#a9a3d6" stroke-width="1"/>
+ <path d="${d}" fill="none" stroke="#7b5cff" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.2s" fill="freeze"/></path>
+ <line x1="${sx(3)}" y1="${sy(7)}" x2="${sx(3)}" y2="${sy(0)}" stroke="#ffd23f" stroke-dasharray="4 4" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.1s" dur=".3s" fill="freeze"/></line>
+ <circle cx="${sx(3)}" cy="${sy(7)}" r="0" fill="#ffd23f"><animate attributeName="r" from="0" to="7" begin="1.1s" dur=".3s" fill="freeze"/></circle>
+ <text x="${sx(3)+10}" y="${sy(7)-6}" fill="#ffd23f" font-size="13" font-weight="700" opacity="0">(3, 7) maksimum<animate attributeName="opacity" from="0" to="1" begin="1.3s" dur=".3s" fill="freeze"/></text>
+ <text x="${sx(3)-4}" y="${sy(0)+16}" fill="#a9a3d6" font-size="11">3</text></svg>`;
+}
+function answer(o){
+ clearInterval(timer);
+ const k=order[i],x=Q[k],ok=o===x.a;
+ app.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const v=+b.dataset.o;if(v===x.a)b.classList.add('ok');else if(v===o)b.classList.add('bad')});
+ if(ok){streak++;best=Math.max(best,streak);correct++;const pts=100+left*5+(streak>1?(streak-1)*20:0);score+=pts;pop('+'+pts,'#3ddc97');beep(784,.1);setTimeout(()=>beep(1046,.15),90)}
+ else{streak=0;pop(o===-1?'Masa tamat!':'Cuba lagi!','#ff5d73');beep(220,.25,'sawtooth',.08)}
+ log.push({q:x.q,ok,ans:x.o[x.a]});
+ const e=document.getElementById('exp');
+ e.innerHTML=`<h3>${ok?'✅ Betul!':'💡 Jawapan: '+x.o[x.a]}</h3><b>Cara kira:</b><ol>${x.s.map(s=>`<li>${s}</li>`).join('')}</ol>${x.graph?graphSVG():''}${videos[k]?`<div class="vid"><b>🎬 Video penerangan</b><video src="${videos[k]}" controls playsinline></video></div>`:''}`;
+ e.style.display='block';document.getElementById('next').style.display='block';
+ e.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function result(){
+ const pct=Math.round(correct/N*100);
+ const rank=pct>=90?['🏆','Raja Add Math!']:pct>=70?['🥇','Hebat, sikit lagi sempurna!']:pct>=50?['💪','Boleh! Ulang kaji bab yang salah.']:['📚','Jangan putus asa, cuba sekali lagi!'];
+ beep(523,.12);setTimeout(()=>beep(659,.12),120);setTimeout(()=>beep(784,.2),240);
+ app.innerHTML=`<h1 class="center">${rank[0]} ${rank[1]}</h1><div class="card center">
+ <div class="big">${score}</div><div>markah</div>
+ <div class="chips" style="justify-content:center"><span class="chip">Betul ${correct}/${N}</span><span class="chip">Ketepatan ${pct}%</span><span class="chip">Streak terbaik 🔥${best}</span></div>
+ <div class="review">${log.map((l,n)=>`<div>${l.ok?'✅':'❌'} ${n+1}. ${l.q}${l.ok?'':`<br><b>Jawapan: ${l.ans}</b>`}</div>`).join('')}</div>
+ <div class="row"><button class="btn yellow" id="again">Main lagi 🔁</button><button class="btn ghost" id="home">Menu</button></div></div>`;
+ document.getElementById('again').onclick=start;document.getElementById('home').onclick=home;
+}
+home();
+</script>
+</body>
+</html>
